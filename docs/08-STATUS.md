@@ -10,8 +10,8 @@ Terakhir diperbarui: 2026-11-03.
 - Fitur utama saat ini: chip CPU 3D persisten yang berpindah antar section dan halaman (di HP/tablet lewat anchor "stage") dan **bisa diputar pengguna** (seret/sentuh/keyboard, 360°), intro "chip dirakit", 5 halaman × 2 bahasa × 2 tema, navbar satu kapsul (menu ☰ di HP), animasi teks scramble/decode pada judul, latar sirkuit hidup + efek kursor + transisi halaman (semua bisa dimatikan lewat mode Ringan), chatbot Gemini dengan konteks panduan situs + indeks proyek, formulir kontak (Resend, fallback `mailto:`), sertifikat dengan lightbox, SEO (metadata, hreflang, OG image, sitemap, JSON-LD).
 - Halaman: Beranda `/id`, Karya `/id/karya` (+ detail `/id/karya/[slug]`), Tentang `/id/tentang`, Kontak `/id/kontak`; versi Inggris `/en`, `/en/work`, `/en/work/[slug]`, `/en/about`, `/en/contact`.
 - 9 proyek di Karya; 8 punya tautan live (hanya Smart City Traffic yang belum). Unggulan di Beranda: Klik PDPI, Kopaseba, Direktori PDPI. Status Live: Klik PDPI, Kopaseba, Direktori PDPI, Direktori PPDS, Kontraku; Proyek kuliah: Confindant, AgriVision, Smart City Traffic, Mindra.
-- Halaman Tentang: sertifikat (6) tampil dengan pratinjau gambar dan bisa dibuka di lightbox; timeline "Jejak sejauh ini" berisi PDPI (2025 – 2026), IPB, UI, SMA.
-- Kualitas terakhir terukur: `pnpm lint`, `pnpm typecheck`, `pnpm build` bersih; **137 tes Playwright lolos** (visual 80 + efek 6 + alur 7 + mobile 10 + scramble 16 (termasuk penjaga cakupan judul) + putar chip 8 + SEO 10); Lighthouse mobile (simulasi): Accessibility/Best Practices/SEO 100, Performance ~73–77 (turun dari target 85 karena inisialisasi WebGL; tanpa WebGL ~93). Opsi menunda 3D lebih lama belum diputuskan. **Lighthouse belum diukur ulang** setelah fitur header ☰, chip stage, dan animasi scramble.
+- Halaman Tentang: sertifikat (9) tampil dengan pratinjau gambar dan bisa dibuka di lightbox; timeline "Jejak sejauh ini" berisi PDPI (2025 – 2026), IPB, UI, SMA.
+- Kualitas terakhir terukur: `pnpm lint`, `pnpm typecheck`, `pnpm build` bersih; **139 tes Playwright lolos** (visual 80 + efek 6 + alur 9 + mobile 10 + scramble 16 (termasuk penjaga cakupan judul) + putar chip 8 + SEO 10); Lighthouse mobile (simulasi): Accessibility/Best Practices/SEO 100, Performance ~73–77 (turun dari target 85 karena inisialisasi WebGL; tanpa WebGL ~93). Opsi menunda 3D lebih lama belum diputuskan. **Lighthouse belum diukur ulang** setelah fitur header ☰, chip stage, dan animasi scramble.
 
 ## 2. Tumpukan teknologi (versi saat ini)
 
@@ -24,7 +24,7 @@ pnpm install
 cp .env.example .env.local     # isi key sesuai §4
 pnpm dev                        # http://localhost:3000 → /id
 pnpm lint && pnpm typecheck && pnpm build
-pnpm test:e2e                   # 137 tes (visual 80 + efek 6 + alur tombol 7 + mobile 10 + scramble 16 (termasuk penjaga cakupan judul) + putar chip 8 + SEO 10)
+pnpm test:e2e                   # 139 tes (visual 80 + efek 6 + alur tombol 9 + mobile 10 + scramble 16 (termasuk penjaga cakupan judul) + putar chip 8 + SEO 10)
 ```
 
 Catatan penting untuk pengujian:
@@ -157,6 +157,12 @@ lalu isi `image: "/certificates/nama.jpg"` dan `file: "/certificates/nama.pdf"`.
 6. Perbarui dokumen ini setiap ada keputusan atau perubahan status yang berarti.
 
 ## 11. Catatan perubahan
+
+**2026-11-12 (3 sertifikat baru + penjelasan sertifikat)**:
+- Ditambah: Juara 2 EPIC 2026 (Science Entrepreneurship, BEM FMIPA Universitas Negeri Malang, 17 September 2026), Penghargaan PDPI untuk website Klik PDPI (1 September 2026), dan Penghargaan KOPASEBA untuk website KOPASEBA (11 November 2025). Total sertifikat 9. Berkas di `public/certificates/` (`um-epic-juara-2-2026`, `pdpi-klik-pdpi-2026`, `kopaseba-website-2025`; PDF asli + JPG halaman pertama).
+- Penjelasan (`desc`) sertifikat sebelumnya hanya dipakai chatbot; kini tampil di lightbox (`LightboxItem.description`, di bawah gambar). Judul lightbox boleh dua baris. Header dan footer lightbox `flex-none` supaya area gambar yang menyusut.
+- **Perlu dicek Argy:** sertifikat KOPASEBA bertanggal 11 November 2025 padahal proyeknya berjalan sejak 2026 (kemungkinan salah ketik tahun di sertifikat); sertifikat Klik PDPI bernomor placeholder `[000/SERT/IX/2026]`; CV (PDF) masih menulis "6 penghargaan & sertifikat" sedangkan situs kini 9.
+- Tes baru di `tests/flows.spec.ts`: lightbox sertifikat (gambar, penjelasan, PDF valid) dan penjelasan versi EN. 139 tes lolos di build bersih.
 
 **2026-11-03 (CV baru + timeline pendidikan)**:
 - CV lama (satu gambar JPG) diganti dua PDF, satu per bahasa; tombol unduh di Tentang, Kontak, dan footer memakai `profile.cv[locale]` dan nama berkas `profile.cvDownloadName[locale]` (`-ID` / `-EN`). Chatbot memberi tautan CV sesuai bahasa.

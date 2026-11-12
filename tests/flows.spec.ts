@@ -104,3 +104,32 @@ test("salin email menyalin alamat sungguhan", async ({ page, context }) => {
   await page.getByRole("button", { name: "Salin alamat email" }).first().click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("tokichimikuni51@gmail.com");
 });
+
+test("sertifikat baru: kartu, lightbox dengan gambar dan penjelasan, serta PDF asli dapat dibuka", async ({ page, request }) => {
+  const items = [
+    { card: /Entrepreneurship Innovation Competition/, text: /Juara 2 pada Entrepreneurship Innovation Competition/, pdf: "/certificates/um-epic-juara-2-2026.pdf" },
+    { card: /Website Klik PDPI/, text: /penciptaan dan pengembangan website "Klik PDPI"/, pdf: "/certificates/pdpi-klik-pdpi-2026.pdf" },
+    { card: /Website KOPASEBA/, text: /penciptaan program\/aplikasi "Website Koperasi Paru Sejahtera Bahagia/, pdf: "/certificates/kopaseba-website-2025.pdf" },
+  ];
+  await page.goto("/id/tentang", { waitUntil: "networkidle" });
+  for (const it of items) {
+    await page.getByRole("button", { name: it.card }).first().click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toContainText(it.text);
+    await expect.poll(() => dialog.locator("img").first().evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
+    const href = await dialog.getByRole("link", { name: /Buka file/ }).first().getAttribute("href");
+    expect(href).toBe(it.pdf);
+    const res = await request.get(it.pdf);
+    expect(res.status()).toBe(200);
+    expect((await res.body()).subarray(0, 4).toString()).toBe("%PDF");
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+  }
+});
+
+test("sertifikat: penjelasan bahasa Inggris tampil di halaman EN", async ({ page }) => {
+  await page.goto("/en/about", { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: /Entrepreneurship Innovation Competition/ }).first().click();
+  await expect(page.getByRole("dialog")).toContainText("Won 2nd Place at the Entrepreneurship Innovation Competition");
+});

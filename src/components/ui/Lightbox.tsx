@@ -10,6 +10,8 @@ import { CloseIcon, ExternalIcon } from "./icons";
 export interface LightboxItem {
   title: string;
   subtitle?: string;
+  /** Penjelasan singkat; tampil di bawah gambar. */
+  description?: string;
   image?: string;
   file?: string;
   extra?: ReactNode;
@@ -50,14 +52,15 @@ export function Lightbox({ item, onClose, openFileLabel }: { item: LightboxItem 
         role="dialog"
         aria-modal="true"
         aria-labelledby="lightbox-title"
+        aria-describedby={item.description ? "lightbox-desc" : undefined}
         className="animate-pop-in relative flex max-h-full w-full max-w-[1000px] flex-col overflow-hidden rounded-lg border border-line bg-surface shadow-[0_30px_70px_-30px_var(--shadow)]"
       >
-        <div className="flex items-center gap-3 border-b border-line py-3 pr-3 pl-5">
+        <div className="flex flex-none items-center gap-3 border-b border-line py-3 pr-3 pl-5">
           <div className="min-w-0">
-            <p id="lightbox-title" className="m-0 truncate font-display text-lg font-extrabold">
+            <p id="lightbox-title" className="m-0 line-clamp-2 font-display text-lg leading-[1.25] font-extrabold">
               {item.title}
             </p>
-            {item.subtitle && <p className="m-0 truncate text-sm text-muted">{item.subtitle}</p>}
+            {item.subtitle && <p className="m-0 line-clamp-2 text-sm text-muted">{item.subtitle}</p>}
           </div>
           <div className="ml-auto flex flex-none items-center gap-2">
             {src && openFileLabel && (
@@ -92,8 +95,13 @@ export function Lightbox({ item, onClose, openFileLabel }: { item: LightboxItem 
             <iframe src={`${item.file}#view=FitH`} title={item.title} className="block h-[75svh] w-full border-0" />
           ) : null}
         </div>
-        {(item.extra || (src && openFileLabel)) && (
-          <div className="flex flex-wrap items-center gap-3 border-t border-line px-5 py-3 text-sm text-muted">
+        {(item.description || item.extra || (src && openFileLabel)) && (
+          <div className="flex max-h-[42svh] flex-none flex-wrap items-center gap-3 overflow-y-auto border-t border-line px-5 py-3 text-sm text-muted">
+            {item.description && (
+              <p id="lightbox-desc" className="m-0 basis-full text-[15px] leading-[1.6] text-ink">
+                {item.description}
+              </p>
+            )}
             {item.extra}
             {src && openFileLabel && (
               <a href={src} target="_blank" rel="noopener noreferrer" className="ml-auto font-bold text-accent sm:hidden">

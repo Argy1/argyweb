@@ -20,6 +20,7 @@ export function Certificates() {
     setOpen({
       title: c.title[locale],
       subtitle: `${c.issuer} · ${c.date}`,
+      description: c.desc?.[locale],
       image: c.image,
       file: c.file,
       extra: c.credentialUrl ? (

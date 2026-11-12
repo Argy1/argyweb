@@ -34,6 +34,37 @@ export const certificates: Certificate[] = [
     file: "/certificates/gemini-certified-student-2026.pdf",
   },
   {
+    id: "um-epic-2026",
+    title: {
+      id: "Entrepreneurship Innovation Competition (EPIC) 2026",
+      en: "Entrepreneurship Innovation Competition (EPIC) 2026",
+    },
+    issuer: "Science Entrepreneurship (SE) BEM FMIPA, Universitas Negeri Malang",
+    date: "2026-09",
+    category: "competition",
+    result: { id: "Juara 2", en: "2nd Place" },
+    desc: {
+      id: 'Meraih Juara 2 pada Entrepreneurship Innovation Competition (EPIC) 2026 bertema "From Creative Ideas to Impactful Business Solutions", yang diselenggarakan pada 17 September 2026 oleh Science Entrepreneurship (SE), subdivisi BEM FMIPA Universitas Negeri Malang.',
+      en: 'Won 2nd Place at the Entrepreneurship Innovation Competition (EPIC) 2026, themed "From Creative Ideas to Impactful Business Solutions", held on 17 September 2026 by Science Entrepreneurship (SE), a sub-division of the BEM FMIPA, Universitas Negeri Malang.',
+    },
+    image: "/certificates/um-epic-juara-2-2026.jpg",
+    file: "/certificates/um-epic-juara-2-2026.pdf",
+  },
+  {
+    id: "pdpi-klik-pdpi",
+    title: { id: "Penghargaan PDPI · Website Klik PDPI", en: "PDPI Award · Klik PDPI Website" },
+    issuer: "Pengurus Pusat Perhimpunan Dokter Paru Indonesia",
+    date: "2026-09",
+    category: "organization",
+    result: { id: "Penghargaan", en: "Award" },
+    desc: {
+      id: 'Penghargaan atas penciptaan dan pengembangan website "Klik PDPI" yang bermanfaat sebagai sarana informasi dan layanan digital bagi anggota serta masyarakat.',
+      en: 'Recognition for creating and developing the "Klik PDPI" website, which serves as an information and digital service platform for members and the public.',
+    },
+    image: "/certificates/pdpi-klik-pdpi-2026.jpg",
+    file: "/certificates/pdpi-klik-pdpi-2026.pdf",
+  },
+  {
     id: "uad-indonesian-counseling-competition",
     title: {
       id: "Indonesian Counseling Competition · Lomba Essay",
@@ -63,6 +94,20 @@ export const certificates: Certificate[] = [
     },
     image: "/certificates/tax-center-sv-ipb-2026.jpg",
     file: "/certificates/tax-center-sv-ipb-2026.pdf",
+  },
+  {
+    id: "kopaseba-website",
+    title: { id: "Penghargaan KOPASEBA · Website KOPASEBA", en: "KOPASEBA Award · KOPASEBA Website" },
+    issuer: "Pengurus Koperasi Paru Sejahtera Bahagia (KOPASEBA)",
+    date: "2025-11",
+    category: "organization",
+    result: { id: "Penghargaan", en: "Award" },
+    desc: {
+      id: 'Apresiasi atas penciptaan program/aplikasi "Website Koperasi Paru Sejahtera Bahagia (KOPASEBA)", yang bermanfaat bagi anggota dan masyarakat sebagai sarana informasi, katalog produk mitra, serta layanan unit usaha dan keanggotaan bagi dokter spesialis paru di seluruh Indonesia.',
+      en: 'Appreciation for creating the "Koperasi Paru Sejahtera Bahagia (KOPASEBA) Website", which serves members and the public as a source of information, a partner product catalog, and business-unit and membership services for pulmonologists across Indonesia.',
+    },
+    image: "/certificates/kopaseba-website-2025.jpg",
+    file: "/certificates/kopaseba-website-2025.pdf",
   },
   {
     id: "pdpi-direktori-anggota",
