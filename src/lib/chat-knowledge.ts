@@ -43,7 +43,7 @@ function buildSiteGuide(locale: Locale): string[] {
     `- ${m.nav.work}: ${base}${p.work} · semua ${projects.length} proyek, bisa disaring per kategori (${Object.values(m.work.cats).join(", ")}). Tiap proyek punya halaman studi kasus: ringkasan, sorotan, stack, screenshot, dan navigasi proyek sebelumnya/berikutnya.`,
   );
   lines.push(
-    `- ${m.nav.about}: ${base}${p.about} · profil, fakta, angka, stack, perjalanan, dan ${certificates.length} sertifikat (klik kartu untuk melihat sertifikat). Ada tombol "${m.about.cv}".`,
+    `- ${m.nav.about}: ${base}${p.about} · profil, fakta, angka, stack, perjalanan, dan ${certificates.length} sertifikat (klik kartu untuk melihat sertifikat dan penjelasannya; setiap kartu punya tombol unduh PDF). Ada tombol "${m.about.cv}".`,
   );
   lines.push(
     `- ${m.nav.contact}: ${base}${p.contact} · email (bisa disalin), LinkedIn, GitHub, Instagram, CV, dan formulir pesan (topik: ${m.contactPage.topics.join(", ")}). Pesan ditujukan ke email Argy dan tidak disimpan di situs; bila pengiriman langsung sedang tidak aktif, aplikasi email pengunjung terbuka dengan pesan yang sudah tersusun lalu tinggal dikirim. Bagian kontak singkat juga ada di bawah setiap halaman.`,

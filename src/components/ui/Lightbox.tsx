@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useFocusTrap } from "@/lib/useFocusTrap";
-import { CloseIcon, ExternalIcon } from "./icons";
+import { CloseIcon, DownloadIcon } from "./icons";
 
 export interface LightboxItem {
   title: string;
@@ -18,7 +18,7 @@ export interface LightboxItem {
 }
 
 /** Dialog modal untuk gambar atau PDF (sertifikat, screenshot proyek). */
-export function Lightbox({ item, onClose, openFileLabel }: { item: LightboxItem | null; onClose: () => void; openFileLabel?: string }) {
+export function Lightbox({ item, onClose, downloadLabel }: { item: LightboxItem | null; onClose: () => void; downloadLabel?: string }) {
   const t = useTranslations("project");
   const ref = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -41,7 +41,7 @@ export function Lightbox({ item, onClose, openFileLabel }: { item: LightboxItem 
   }, [item]);
 
   if (!item) return null;
-  const src = item.file ?? item.image;
+  const file = item.file;
 
   // Portal ke body: <main> adalah stacking context (z-2), sehingga tanpa portal navbar (z-30) menimpa dialog ini.
   return createPortal(
@@ -63,15 +63,14 @@ export function Lightbox({ item, onClose, openFileLabel }: { item: LightboxItem 
             {item.subtitle && <p className="m-0 line-clamp-2 text-sm text-muted">{item.subtitle}</p>}
           </div>
           <div className="ml-auto flex flex-none items-center gap-2">
-            {src && openFileLabel && (
+            {file && downloadLabel && (
               <a
-                href={src}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={file}
+                download
                 className="hidden min-h-11 items-center gap-1.5 rounded-chip border border-line px-4 text-sm font-bold hover:border-blue sm:inline-flex"
               >
-                {openFileLabel}
-                <ExternalIcon size={14} />
+                <DownloadIcon size={15} />
+                {downloadLabel}
               </a>
             )}
             <button
@@ -86,7 +85,7 @@ export function Lightbox({ item, onClose, openFileLabel }: { item: LightboxItem 
           </div>
         </div>
         <div className="min-h-0 flex-1 overflow-auto bg-surface-2">
-          {/* Gambar didahulukan: iframe PDF tidak tampil di banyak browser (terutama HP). PDF asli tetap lewat tombol "buka file". */}
+          {/* Gambar didahulukan: iframe PDF tidak tampil di banyak browser (terutama HP). PDF diunduh lewat tombol "Unduh PDF". */}
           {item.image ? (
             <div className="relative h-[75svh] w-full">
               <Image src={item.image} alt={item.title} fill sizes="(max-width: 1000px) 100vw, 1000px" className="object-contain" />
@@ -95,7 +94,7 @@ export function Lightbox({ item, onClose, openFileLabel }: { item: LightboxItem 
             <iframe src={`${item.file}#view=FitH`} title={item.title} className="block h-[75svh] w-full border-0" />
           ) : null}
         </div>
-        {(item.description || item.extra || (src && openFileLabel)) && (
+        {(item.description || item.extra || (file && downloadLabel)) && (
           <div className="flex max-h-[42svh] flex-none flex-wrap items-center gap-3 overflow-y-auto border-t border-line px-5 py-3 text-sm text-muted">
             {item.description && (
               <p id="lightbox-desc" className="m-0 basis-full text-[15px] leading-[1.6] text-ink">
@@ -103,9 +102,10 @@ export function Lightbox({ item, onClose, openFileLabel }: { item: LightboxItem 
               </p>
             )}
             {item.extra}
-            {src && openFileLabel && (
-              <a href={src} target="_blank" rel="noopener noreferrer" className="ml-auto font-bold text-accent sm:hidden">
-                {openFileLabel} ↗
+            {file && downloadLabel && (
+              <a href={file} download className="ml-auto inline-flex min-h-11 items-center gap-1.5 font-bold text-accent sm:hidden">
+                <DownloadIcon size={15} />
+                {downloadLabel}
               </a>
             )}
           </div>

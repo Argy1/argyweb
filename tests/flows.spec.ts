@@ -118,8 +118,9 @@ test("sertifikat baru: kartu, lightbox dengan gambar dan penjelasan, serta PDF a
     await expect(dialog).toBeVisible();
     await expect(dialog).toContainText(it.text);
     await expect.poll(() => dialog.locator("img").first().evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
-    const href = await dialog.getByRole("link", { name: /Buka file/ }).first().getAttribute("href");
-    expect(href).toBe(it.pdf);
+    const link = dialog.getByRole("link", { name: /Unduh PDF/ }).first();
+    expect(await link.getAttribute("href")).toBe(it.pdf);
+    await expect(link).toHaveAttribute("download", "");
     const res = await request.get(it.pdf);
     expect(res.status()).toBe(200);
     expect((await res.body()).subarray(0, 4).toString()).toBe("%PDF");
@@ -132,4 +133,40 @@ test("sertifikat: penjelasan bahasa Inggris tampil di halaman EN", async ({ page
   await page.goto("/en/about", { waitUntil: "networkidle" });
   await page.getByRole("button", { name: /Entrepreneurship Innovation Competition/ }).first().click();
   await expect(page.getByRole("dialog")).toContainText("Won 2nd Place at the Entrepreneurship Innovation Competition");
+});
+
+test("sertifikat: tiga baris sesuai urutan (juara, PDPI dan KOPASEBA, lainnya) dan semuanya bisa diunduh sebagai PDF", async ({ page, request }) => {
+  await page.goto("/id/tentang", { waitUntil: "networkidle" });
+  const rows = page.locator("[data-cert-group]");
+  await expect(rows).toHaveCount(3);
+  const titles = async (i: number) => rows.nth(i).locator("li button").evaluateAll((els) => els.map((e) => e.textContent ?? ""));
+  const [a, b, c] = [await titles(0), await titles(1), await titles(2)];
+  expect(a).toHaveLength(3);
+  expect(a[0]).toContain("Juara 1");
+  expect(a[1]).toContain("Juara 2");
+  expect(a[2]).toContain("Harapan 1");
+  expect(b).toHaveLength(3);
+  expect(b[0]).toContain("Direktori Anggota");
+  expect(b[1]).toContain("Klik PDPI");
+  expect(b[2]).toContain("KOPASEBA");
+  expect(c.length).toBeGreaterThanOrEqual(3);
+
+  const links = page.locator("[data-cert-group] li a[download]");
+  const total = await page.locator("[data-cert-group] li button").count();
+  await expect(links).toHaveCount(total);
+  const hrefs = await links.evaluateAll((els) => els.map((e) => e.getAttribute("href") ?? ""));
+  for (const href of hrefs) {
+    expect(href).toMatch(/\.pdf$/);
+    const res = await request.get(href);
+    expect(res.status(), href).toBe(200);
+    expect((await res.body()).subarray(0, 4).toString(), href).toBe("%PDF");
+  }
+});
+
+test("sertifikat: tautan unduh di kartu bernama jelas dan memicu unduhan PDF", async ({ page }) => {
+  await page.goto("/en/about", { waitUntil: "networkidle" });
+  const link = page.getByRole("link", { name: /Download PDF: Farmers English Competition/ });
+  await expect(link).toBeVisible();
+  const [download] = await Promise.all([page.waitForEvent("download"), link.click()]);
+  expect(download.suggestedFilename()).toBe("farmers-english-competition-2025.pdf");
 });

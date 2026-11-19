@@ -11,7 +11,7 @@ Terakhir diperbarui: 2026-11-03.
 - Halaman: Beranda `/id`, Karya `/id/karya` (+ detail `/id/karya/[slug]`), Tentang `/id/tentang`, Kontak `/id/kontak`; versi Inggris `/en`, `/en/work`, `/en/work/[slug]`, `/en/about`, `/en/contact`.
 - 9 proyek di Karya; 8 punya tautan live (hanya Smart City Traffic yang belum). Unggulan di Beranda: Klik PDPI, Kopaseba, Direktori PDPI. Status Live: Klik PDPI, Kopaseba, Direktori PDPI, Direktori PPDS, Kontraku; Proyek kuliah: Confindant, AgriVision, Smart City Traffic, Mindra.
 - Halaman Tentang: sertifikat (9) tampil dengan pratinjau gambar dan bisa dibuka di lightbox; timeline "Jejak sejauh ini" berisi PDPI (2025 – 2026), IPB, UI, SMA.
-- Kualitas terakhir terukur: `pnpm lint`, `pnpm typecheck`, `pnpm build` bersih; **139 tes Playwright lolos** (visual 80 + efek 6 + alur 9 + mobile 10 + scramble 16 (termasuk penjaga cakupan judul) + putar chip 8 + SEO 10); Lighthouse mobile (simulasi): Accessibility/Best Practices/SEO 100, Performance ~73–77 (turun dari target 85 karena inisialisasi WebGL; tanpa WebGL ~93). Opsi menunda 3D lebih lama belum diputuskan. **Lighthouse belum diukur ulang** setelah fitur header ☰, chip stage, dan animasi scramble.
+- Kualitas terakhir terukur: `pnpm lint`, `pnpm typecheck`, `pnpm build` bersih; **141 tes Playwright lolos** (visual 80 + efek 6 + alur 9 + mobile 10 + scramble 16 (termasuk penjaga cakupan judul) + putar chip 8 + SEO 10); Lighthouse mobile (simulasi): Accessibility/Best Practices/SEO 100, Performance ~73–77 (turun dari target 85 karena inisialisasi WebGL; tanpa WebGL ~93). Opsi menunda 3D lebih lama belum diputuskan. **Lighthouse belum diukur ulang** setelah fitur header ☰, chip stage, dan animasi scramble.
 
 ## 2. Tumpukan teknologi (versi saat ini)
 
@@ -24,7 +24,7 @@ pnpm install
 cp .env.example .env.local     # isi key sesuai §4
 pnpm dev                        # http://localhost:3000 → /id
 pnpm lint && pnpm typecheck && pnpm build
-pnpm test:e2e                   # 139 tes (visual 80 + efek 6 + alur tombol 9 + mobile 10 + scramble 16 (termasuk penjaga cakupan judul) + putar chip 8 + SEO 10)
+pnpm test:e2e                   # 141 tes (visual 80 + efek 6 + alur tombol 11 + mobile 10 + scramble 16 (termasuk penjaga cakupan judul) + putar chip 8 + SEO 10)
 ```
 
 Catatan penting untuk pengujian:
@@ -113,7 +113,15 @@ Cara menambah sertifikat: taruh berkas di `public/certificates/` (nama kebab-cas
 pdftoppm -jpeg -jpegopt quality=82 -r 130 -singlefile nama.pdf nama   # → nama.jpg
 ```
 
-lalu isi `image: "/certificates/nama.jpg"` dan `file: "/certificates/nama.pdf"`. Gambar langsung (PNG/JPG) cukup memakai `image`.
+lalu isi `image: "/certificates/nama.jpg"` dan `file: "/certificates/nama.pdf"`. **`file` (PDF) wajib untuk setiap sertifikat** (tipe `Certificate.file` bukan opsional): semua sertifikat bisa diunduh sebagai PDF. Bila aslinya hanya gambar (PNG/JPG), bungkus menjadi PDF satu halaman:
+
+```python
+from PIL import Image
+im = Image.open("nama.png").convert("RGB")      # RGBA: tempel dulu ke latar putih
+im.save("nama.pdf", "PDF", resolution=150.0, quality=90)
+```
+
+Tentukan `group`: `"podium"` (juara lomba), `"pdpi"` (penghargaan PDPI dan KOPASEBA), atau `"other"`. Tiap grup tampil sebagai blok baris sendiri di halaman Tentang (3 kartu per baris di desktop); urutan di dalam grup mengikuti urutan array.
 
 ## 8. Yang masih terbuka (menunggu Argy)
 
@@ -157,6 +165,13 @@ lalu isi `image: "/certificates/nama.jpg"` dan `file: "/certificates/nama.pdf"`.
 6. Perbarui dokumen ini setiap ada keputusan atau perubahan status yang berarti.
 
 ## 11. Catatan perubahan
+
+**2026-11-19 (sertifikat: tiga baris + unduh PDF)**:
+- Sertifikat dikelompokkan jadi tiga blok baris (`Certificate.group`): juara lomba (Juara 1 Farmers, Juara 2 EPIC, Harapan 1 UAD), penghargaan PDPI dan KOPASEBA (Direktori PDPI, Klik PDPI, KOPASEBA), lalu sisanya (Gemini, Tax Center, ITFest). Tiap blok memakai grid sendiri (`data-cert-group`).
+- Semua sertifikat kini bisa diunduh sebagai PDF: ikon unduh di pojok kanan atas kartu (tautan terpisah dari tombol kartu, `download`) dan tombol "Unduh PDF" di lightbox (menggantikan "Buka file di tab baru"). `Certificate.file` wajib. Farmers (Juara 1) dan ITFest hanya punya gambar, jadi PDF-nya dibuat dengan membungkus gambar asli (`farmers-english-competition-2025.pdf`, `itfest-top10-2025.pdf`; satu halaman, bukan berkas asli dari penyelenggara).
+- Kartu sertifikat kini `<li>` pembungkus (border dan `hover-glow`) berisi `<button>` dan tautan unduh; indikator ikon dokumen lama dihapus.
+- Tes baru di `tests/flows.spec.ts`: urutan tiga baris, semua tautan unduh mengarah ke PDF valid, dan unduhan memicu berkas `farmers-english-competition-2025.pdf` di halaman EN. 141 tes lolos di build bersih.
+- Catatan: `pnpm typecheck` kadang gagal sesaat bila `.next` lama masih ada setelah file berubah; lolos pada build bersih (`rm -rf .next`).
 
 **2026-11-12 (3 sertifikat baru + penjelasan sertifikat)**:
 - Ditambah: Juara 2 EPIC 2026 (Science Entrepreneurship, BEM FMIPA Universitas Negeri Malang, 17 September 2026), Penghargaan PDPI untuk website Klik PDPI (1 September 2026), dan Penghargaan KOPASEBA untuk website KOPASEBA (11 November 2025). Total sertifikat 9. Berkas di `public/certificates/` (`um-epic-juara-2-2026`, `pdpi-klik-pdpi-2026`, `kopaseba-website-2025`; PDF asli + JPG halaman pertama).

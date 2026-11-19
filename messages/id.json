@@ -131,7 +131,8 @@
     "certEyebrow": "Sertifikat",
     "certTitle": "Sertifikat & penghargaan",
     "certSub": "Klik kartu untuk melihat sertifikatnya.",
-    "certOpenFile": "Buka file di tab baru",
+    "certDownload": "Unduh PDF",
+    "certDownloadLabel": "Unduh PDF: {title}",
     "certCredential": "Verifikasi kredensial",
     "certCats": {
       "course": "Kursus",

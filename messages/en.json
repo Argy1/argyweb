@@ -131,7 +131,8 @@
     "certEyebrow": "Certificates",
     "certTitle": "Certificates & awards",
     "certSub": "Tap a card to view the certificate.",
-    "certOpenFile": "Open file in a new tab",
+    "certDownload": "Download PDF",
+    "certDownloadLabel": "Download PDF: {title}",
     "certCredential": "Verify credential",
     "certCats": {
       "course": "Course",
