@@ -132,7 +132,6 @@
     "certTitle": "Sertifikat & penghargaan",
     "certSub": "Klik kartu untuk melihat sertifikatnya.",
     "certDownload": "Unduh PDF",
-    "certDownloadLabel": "Unduh PDF: {title}",
     "certCredential": "Verifikasi kredensial",
     "certCats": {
       "course": "Kursus",

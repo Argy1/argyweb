@@ -151,21 +151,30 @@ test("sertifikat: tiga baris sesuai urutan (juara, PDPI dan KOPASEBA, lainnya) d
   expect(b[2]).toContain("KOPASEBA");
   expect(c.length).toBeGreaterThanOrEqual(3);
 
-  const links = page.locator("[data-cert-group] li a[download]");
+  // Tidak ada tautan unduh di luar kartu: tombol "Unduh PDF" hanya ada di jendela yang terbuka saat kartu ditekan.
+  await expect(page.locator("[data-cert-group] li a")).toHaveCount(0);
   const total = await page.locator("[data-cert-group] li button").count();
-  await expect(links).toHaveCount(total);
-  const hrefs = await links.evaluateAll((els) => els.map((e) => e.getAttribute("href") ?? ""));
-  for (const href of hrefs) {
+  expect(total).toBe(9);
+  for (let n = 0; n < total; n++) {
+    await page.locator("[data-cert-group] li button").nth(n).click();
+    const dialog = page.getByRole("dialog");
+    const link = dialog.getByRole("link", { name: /Unduh PDF/ }).first();
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("download", "");
+    const href = (await link.getAttribute("href")) ?? "";
     expect(href).toMatch(/\.pdf$/);
     const res = await request.get(href);
     expect(res.status(), href).toBe(200);
     expect((await res.body()).subarray(0, 4).toString(), href).toBe("%PDF");
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
   }
 });
 
-test("sertifikat: tautan unduh di kartu bernama jelas dan memicu unduhan PDF", async ({ page }) => {
+test("sertifikat: tombol Unduh PDF di jendela memicu unduhan berkas PDF (EN)", async ({ page }) => {
   await page.goto("/en/about", { waitUntil: "networkidle" });
-  const link = page.getByRole("link", { name: /Download PDF: Farmers English Competition/ });
+  await page.getByRole("button", { name: /Farmers English Competition/ }).first().click();
+  const link = page.getByRole("dialog").getByRole("link", { name: /Download PDF/ }).first();
   await expect(link).toBeVisible();
   const [download] = await Promise.all([page.waitForEvent("download"), link.click()]);
   expect(download.suggestedFilename()).toBe("farmers-english-competition-2025.pdf");

@@ -132,7 +132,6 @@
     "certTitle": "Certificates & awards",
     "certSub": "Tap a card to view the certificate.",
     "certDownload": "Download PDF",
-    "certDownloadLabel": "Download PDF: {title}",
     "certCredential": "Verify credential",
     "certCats": {
       "course": "Course",

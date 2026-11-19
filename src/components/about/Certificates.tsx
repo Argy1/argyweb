@@ -5,7 +5,6 @@ import Image from "next/image";
 import { useState } from "react";
 import { certificates, type Certificate, type CertificateGroup } from "@/content/certificates";
 import type { Locale } from "@/content/projects";
-import { DownloadIcon } from "@/components/ui/icons";
 import { Lightbox, type LightboxItem } from "@/components/ui/Lightbox";
 import { Scramble } from "@/components/ui/Scramble";
 
@@ -81,16 +80,6 @@ export function Certificates() {
                       <span className="text-sm leading-normal text-muted">{c.issuer}</span>
                     </span>
                   </button>
-                  {/* Tautan unduh di luar <button> (tautan di dalam tombol tidak valid); sejajar dengan kartu supaya ikut terangkat saat hover. */}
-                  <a
-                    href={c.file}
-                    download
-                    aria-label={t("certDownloadLabel", { title: c.title[locale] })}
-                    title={t("certDownload")}
-                    className="absolute top-3 right-3 z-10 grid size-11 place-items-center rounded-full bg-veil-75 text-tile-ink transition-colors hover:bg-gold"
-                  >
-                    <DownloadIcon size={18} />
-                  </a>
                 </li>
               ))}
           </ul>
