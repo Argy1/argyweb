@@ -166,6 +166,10 @@ Tentukan `group`: `"podium"` (juara lomba), `"pdpi"` (penghargaan PDPI dan KOPAS
 
 ## 11. Catatan perubahan
 
+**2026-11-27 (pembaruan keamanan Next.js)**:
+- `next` dan `eslint-config-next` 16.4.4 → 16.4.6. `pnpm audit --prod` sebelumnya melaporkan 7 kerentanan moderate pada Next.js (diperbaiki sejak 16.4.5); sesudahnya bersih.
+- Verifikasi di worktree terpisah: lint, build, typecheck bersih; **141 tes Playwright lolos** terhadap build produksi.
+
 **2026-11-27 (koreksi ITFest)**:
 - Argy menegaskan ia **peserta** ITFest 2025, bukan Top 10 finalis (sesuai isi sertifikatnya). `certificates.ts` (`itfest-uiux`) kini menulis "Peserta" / "Participant"; berkas sertifikat diganti nama menjadi `itfest-2025.png` dan `itfest-2025.pdf`.
 - Kedua CV PDF diperbaiki langsung di berkasnya (hanya teks hasil ITFest, memakai glif font yang sudah tertanam). **Bila CV dibuat ulang dari sumber lama, teks "Top 10" jangan ikut kembali.** Angka "6 penghargaan & sertifikat" di CV belum disesuaikan dengan situs (9).
