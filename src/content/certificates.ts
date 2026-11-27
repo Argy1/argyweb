@@ -156,12 +156,12 @@ export const certificates: Certificate[] = [
     issuer: "ITFest",
     date: "2025",
     category: "competition",
-    result: { id: "Top 10 Finalis", en: "Top 10 Finalist" },
+    result: { id: "Peserta", en: "Participant" },
     desc: {
-      id: "Merancang Nutriscan, aplikasi web (Next.js & Laravel) yang memakai AI (computer vision & NLP) untuk mengenali makanan dari foto, mengestimasi nilai gizi, dan memberi rekomendasi pola makan.",
-      en: "Designed Nutriscan, a web app (Next.js & Laravel) that uses AI (computer vision & NLP) to identify food from photos, estimate nutrition and recommend eating patterns.",
+      id: "Peserta IT Festival 2025 (23–24 Agustus 2025). Merancang Nutriscan, aplikasi web (Next.js & Laravel) yang memakai AI (computer vision & NLP) untuk mengenali makanan dari foto, mengestimasi nilai gizi, dan memberi rekomendasi pola makan.",
+      en: "Participant in IT Festival 2025 (23–24 August 2025). Designed Nutriscan, a web app (Next.js & Laravel) that uses AI (computer vision & NLP) to identify food from photos, estimate nutrition and recommend eating patterns.",
     },
-    image: "/certificates/itfest-top10-2025.png",
-    file: "/certificates/itfest-top10-2025.pdf",
+    image: "/certificates/itfest-2025.png",
+    file: "/certificates/itfest-2025.pdf",
   },
 ];

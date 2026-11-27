@@ -166,6 +166,10 @@ Tentukan `group`: `"podium"` (juara lomba), `"pdpi"` (penghargaan PDPI dan KOPAS
 
 ## 11. Catatan perubahan
 
+**2026-11-27 (koreksi ITFest)**:
+- Argy menegaskan ia **peserta** ITFest 2025, bukan Top 10 finalis (sesuai isi sertifikatnya). `certificates.ts` (`itfest-uiux`) kini menulis "Peserta" / "Participant"; berkas sertifikat diganti nama menjadi `itfest-2025.png` dan `itfest-2025.pdf`.
+- Kedua CV PDF diperbaiki langsung di berkasnya (hanya teks hasil ITFest, memakai glif font yang sudah tertanam). **Bila CV dibuat ulang dari sumber lama, teks "Top 10" jangan ikut kembali.** Angka "6 penghargaan & sertifikat" di CV belum disesuaikan dengan situs (9).
+
 **2026-11-19 (sertifikat: tiga baris + unduh PDF)**:
 - Sertifikat dikelompokkan jadi tiga blok baris (`Certificate.group`): juara lomba (Juara 1 Farmers, Juara 2 EPIC, Harapan 1 UAD), penghargaan PDPI dan KOPASEBA (Direktori PDPI, Klik PDPI, KOPASEBA), lalu sisanya (Gemini, Tax Center, ITFest). Tiap blok memakai grid sendiri (`data-cert-group`).
 - Semua sertifikat kini bisa diunduh sebagai PDF lewat tombol "Unduh PDF" di lightbox (menggantikan "Buka file di tab baru"; atribut `download`). Sempat ada ikon unduh di pojok kartu, **dihapus atas permintaan Argy**: kartu tidak boleh punya tombol unduh di luar; unduhan hanya muncul setelah kartu ditekan. `Certificate.file` wajib. Farmers (Juara 1) dan ITFest hanya punya gambar, jadi PDF-nya dibuat dengan membungkus gambar asli (`farmers-english-competition-2025.pdf`, `itfest-top10-2025.pdf`; satu halaman, bukan berkas asli dari penyelenggara).
